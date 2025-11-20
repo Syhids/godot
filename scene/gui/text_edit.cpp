@@ -8251,7 +8251,7 @@ void TextEdit::_reset_caret_blink_timer() {
 	}
 
 	draw_caret = true;
-	if (has_focus()) {
+	if (has_focus() || (!editable && draw_caret_when_editable_disabled)) {
 		caret_blink_timer->stop();
 		caret_blink_timer->start();
 		queue_redraw();
@@ -8260,7 +8260,7 @@ void TextEdit::_reset_caret_blink_timer() {
 
 void TextEdit::_toggle_draw_caret() {
 	draw_caret = !draw_caret;
-	if (is_visible_in_tree() && has_focus() && window_has_focus) {
+	if (is_visible_in_tree() && window_has_focus && (has_focus() || (!editable && draw_caret_when_editable_disabled))) {
 		queue_redraw();
 	}
 }
